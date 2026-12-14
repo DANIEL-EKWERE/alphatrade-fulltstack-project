@@ -84,10 +84,19 @@ WSGI_APPLICATION = 'alphatrade.wsgi.application'
 # }
 
 
-DATABASES = {
-    'default': dj_database_url.parse("postgresql://alpha_trade_user:91XO3T8NOd60sPeyPtDQitHMwDpVZNPL@dpg-ct0um5btq21c73ejdtt0-a.oregon-postgres.render.com/alpha_trade")
-}
+import os
+import dj_database_url
+from dotenv import load_dotenv
 
+load_dotenv()
+
+DATABASES = {
+    "default": dj_database_url.config(
+        default=os.environ["DATABASE_URL"],
+        conn_max_age=600,
+        conn_health_checks=True,
+    )
+}
 
 #DATABASES["default"] = dj_database_url.parse("postgresql://alpha_trade_user:91XO3T8NOd60sPeyPtDQitHMwDpVZNPL@dpg-ct0um5btq21c73ejdtt0-a.oregon-postgres.render.com/alpha_trade")
 

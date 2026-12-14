@@ -14,6 +14,7 @@ class Dashboard(models.Model):
     total_withdraw = models.IntegerField(default=0.0)
     referral_balance = models.IntegerField(default=0.0)
     referral_code = models.CharField(default=0,max_length=10)
+    ai_trading_enabled = models.BooleanField(default=False)
     date = models.DateField(auto_now_add=True)
 
     def __str__(self):

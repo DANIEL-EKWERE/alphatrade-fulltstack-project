@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+AI Trading
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container2">
+    <h1 data-aos="fade-down">AI Trading</h1>
+    <div data-aos="fade-up" style="max-width: 640px; margin: 0 auto 20px;">
+      <img src="{% static 'img/ai-trading.webp' %}" alt="Simulated AI trading chart" style="width: 100%; height: auto; border-radius: 12px; display: block;">
+    </div>
+    <div class="deposit-options">
+      <div class="option-card" data-aos="fade-up">
+        <div class="card-icon" style="font-size: 40px;">&#129302;</div>
+        <h2>Automated Trading</h2>
+        <p>Let our AI trade on your behalf using your deposit wallet balance.</p>
+
+        {% if details %}
+          <p>
+            Status:
+            {% if details.ai_trading_enabled %}
+              <span class="badge approve" style="padding: 5px 10px; border-radius: 20px; font-size: 12px; color: #fff; background-color: #00571a;">ENABLED</span>
+            {% else %}
+              <span class="badge decline" style="padding: 5px 10px; border-radius: 20px; font-size: 12px; color: #fff; background-color: #ff0707;">DISABLED</span>
+            {% endif %}
+          </p>
+
+          <form method="POST" action="{% url 'ai-trading' %}">
+            {% csrf_token %}
+            {% if details.ai_trading_enabled %}
+              <button type="submit" name="action" value="disable" class="deposit-button">Disable AI Trading</button>
+            {% else %}
+              <button type="submit" name="action" value="enable" class="deposit-button">Enable AI Trading</button>
+            {% endif %}
+          </form>
+        {% else %}
+          <p>No account details found. Please contact support.</p>
+        {% endif %}
+
+        <p style="margin-top: 15px;"><a href="{% url 'dashboard' %}">Back to Dashboard</a></p>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

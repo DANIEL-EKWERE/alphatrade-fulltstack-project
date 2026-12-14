@@ -16,6 +16,9 @@ Dashboard
           Referral ID: <strong id="referral-id">{{profile.referral}}</strong>
           <button class="copy-btn" onclick="copyToClipboard()" >Copy</button>
         </div>
+        <div style="margin-top: 15px;">
+          <a href="{% url 'ai-trading' %}"><button class="deposit-button">AI Trading: {% if details.ai_trading_enabled %}ON{% else %}OFF{% endif %}</button></a>
+        </div>
       </header>
   
       <div class="grid">

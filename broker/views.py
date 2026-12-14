@@ -308,6 +308,25 @@ def investment(request):
         investment = None
     return render(request, 'investment.html',{'investment':investment})
 
+@login_required
+def ai_trading(request):
+    user = request.user
+    try:
+        details = Dashboard.objects.get(user=user)
+    except ObjectDoesNotExist:
+        details = None
+
+    if request.method == "POST" and details is not None:
+        details.ai_trading_enabled = request.POST.get('action') == "enable"
+        details.save(update_fields=['ai_trading_enabled'])
+        if details.ai_trading_enabled:
+            messages.success(request, "AI trading has been enabled.")
+        else:
+            messages.success(request, "AI trading has been disabled.")
+        return redirect('ai-trading')
+
+    return render(request, 'ai-trading.html', {'details': details})
+
 def signout(request):
     logout(request)
     return redirect('home')

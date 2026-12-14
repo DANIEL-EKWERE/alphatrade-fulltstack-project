@@ -24,5 +24,6 @@ urlpatterns = [
     path('transaction/', transaction, name='transaction'),
     path('signout/', signout, name='sign-out'),
     path('investment/', investment, name='investment'),
+    path('ai-trading/', ai_trading, name='ai-trading'),
     # path('', include('broker.urls')),
 ]

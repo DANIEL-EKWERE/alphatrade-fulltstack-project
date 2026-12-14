@@ -56,6 +56,7 @@ class AdminDashboard(admin.ModelAdmin):
         'total_withdraw',
         'referral_balance',
         'referral_code',
+        'ai_trading_enabled',
         'date',
 
     ]
