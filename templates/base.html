@@ -9,9 +9,10 @@
 {% block title %}
 
 {% endblock %}
-| Alpha Trade
+| Sherehub Global
    </title>
 
+   <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
    <link rel="stylesheet" href="{% static 'css/commonStyle.css' %}">
    <link rel="stylesheet" href="{% static 'css/style.css' %}">
    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
@@ -75,7 +76,7 @@
     <header>
         <div id="logo">
             <a href="{% url 'home' %}">
-            <img src="{% static 'img/logo-white.png' %}" alt="">
+            <img src="{% static 'img/logo.png' %}" alt="Sherehub Global" class="siteLogo">
             </a>
         </div>
         
@@ -93,7 +94,7 @@
         <ul class="nav" id="nav">
             <ul class="navLogo">
                 <a href="{% url 'home' %}">
-                     <img src="{% static 'img/logo-white.png' %}" alt="">
+                     <img src="{% static 'img/logo.png' %}" alt="Sherehub Global" class="siteLogo">
                </a>
             </ul>
 {% if user.is_authenticated %}
@@ -196,9 +197,9 @@ cb=googleTranslateElementInit">
 
         <div class="footerlinksContainer">
             <div class="footerAboutus">
-                <img src="{% static 'img/logo-white.png' %}" alt="">
+                <img src="{% static 'img/logo.png' %}" alt="Sherehub Global" class="siteLogo">
                 <p class="darkPara">With no commissions and a simple user interface, 
-                 Prouple is the most reliable way to trade for 
+                 Sherehub Global is the most reliable way to trade for 
                  Cryptocurrency.
                 </p>
                 <div class="footersociallinkContainer">
@@ -234,7 +235,7 @@ cb=googleTranslateElementInit">
         </div>
 
         <div class="footerCopyright">
-             <p>&copy; 2024 Alpha Trade. All Rights reserved.</p>
+             <p>&copy; 2024 Sherehub Global. All Rights reserved.</p>
         </div>
     </footer>
     
