@@ -1214,12 +1214,15 @@ footer{
 
 
 .header_section{
-    margin-top: 50px;
+    width: 95%;
+    max-width: 1200px;
+    margin: 50px auto 30px;
     text-align: center;
 }
 
 .header_section h1{
-    font-size: 60px;
+    font-size: clamp(32px, 6vw, 60px);
+    line-height: 1.2;
     color: #fff;
 }
 
@@ -1234,9 +1237,23 @@ footer{
 
 
 .wrapper{
-    width: 100%;
-    max-width: 1400px;
+    width: 95%;
+    max-width: 1200px;
     margin: auto;
+}
+
+/* the testimonial carousel shares the .container class with the profile page; undo that layout here */
+.wrapper .container{
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    gap: 0;
+}
+
+@media screen and (min-width:800px) {
+    .wrapper{
+        width: 85%;
+    }
 }
 
 .container{
@@ -1244,7 +1261,9 @@ footer{
 }
 
 .container .card{
-    width: 400px;
+    width: 100%;
+    max-width: 400px;
+    padding: 0;
     border-radius: 25px;
     background: #2d324a;
     box-shadow: 0 0 20px #0f111a;
@@ -1258,6 +1277,8 @@ footer{
 .img_container img{
     width: 100%;
     height: auto;
+    aspect-ratio: 1 / 1;   /* same photo height on every card so the name badges line up */
+    object-fit: cover;
     border-radius: 20px;
     border: 2px solid #5670ef;
 }
@@ -1319,6 +1340,12 @@ footer{
     font-size: 22px;
     margin-right: 7px;
     cursor: pointer;
+}
+
+/* the wrapper div uses .btn, which also styles the hero buttons; drop that outline here */
+.footer .btn{
+    border: none;
+    padding: 0;
 }
 
 .footer .btn button{
