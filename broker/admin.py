@@ -29,7 +29,6 @@ class AdminDeposit(admin.ModelAdmin):
         'user',
         'amount',
         'wallet_Address',
-        'cryptomus_uuid',
         'status',
         'date',
 
