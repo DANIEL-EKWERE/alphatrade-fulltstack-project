@@ -10,8 +10,10 @@ urlpatterns = [
     path('profile/', profile, name='profile'),
     path('deposit/', deposit, name='deposit'),
     path('depositcrypto/', depositcrypto, name='deposit-crypto'),
+    path('depositbank/', depositbank, name='deposit-bank'),
     path('withdraw/', withdraw, name='withdraw'),
     path('withdrawcrypto/', withdrawcrypto, name='withdraw-crypto'),
+    path('withdrawbank/', withdrawbank, name='withdraw-bank'),
     path('plans/', plans, name='plans'),
     path('subscribe/', subscribe, name='subscribe'),
     path('signin/', signin, name='signin'),
@@ -23,5 +25,6 @@ urlpatterns = [
     path('signout/', signout, name='sign-out'),
     path('investment/', investment, name='investment'),
     path('ai-trading/', ai_trading, name='ai-trading'),
+    path('api/recent-activity/', recent_activity, name='recent-activity'),
     # path('', include('broker.urls')),
 ]

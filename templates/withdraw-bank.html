@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Withdraw to Bank
+{% endblock %}
+
+{% block content %}
+
+<center>
+
+    <div class="container3">
+      {% if errors %}
+      <ul>
+          {% for error in errors %}
+              <li style="padding: 5px 10px;
+              border-radius: 20px;
+              font-size: 12px;
+              color: #fff; background-color: #ff0707;">{{ error }}</li>
+          {% endfor %}
+      </ul>
+      {% endif %}
+        <h1>Bank Transfer</h1>
+        <p>Available balance: ${{ available }}</p>
+        <form class="deposit-form" action="." method="post">
+          {% csrf_token %}
+          <input type="text" placeholder="Bank Name" name="bank_name" id="bank_name" value="{{ form.bank_name }}" required>
+          <input type="text" placeholder="Recipient Name" name="recipient_name" id="recipient_name" value="{{ form.recipient_name }}" autocomplete="name" required>
+          <input type="text" placeholder="Account Number" name="account_number" id="account_number" value="{{ form.account_number }}" inputmode="numeric" autocomplete="off" required>
+          <input type="text" placeholder="Amount (USD)" name="amount" id="amount" value="{{ form.amount }}" inputmode="numeric" required>
+          <button type="submit">Withdraw</button>
+        </form>
+      </div>
+
+    </center>
+
+{% endblock %}

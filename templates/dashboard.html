@@ -1,174 +1,136 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static humanize %}
 {% block title %}
 Dashboard
 {% endblock %}
 
 {% block content %}
 
-<center>
+<div class="dash">
 
-  <div class="container1" data-aos="fade-up">
-      <header class="dashboard-header">
-        <h2>Dashboard</h2>
-        <p>Welcome back {{profile.first_name}}! Here's your account overview.</p>
-        <div class="referral" id="copy">
-          Referral ID: <strong id="referral-id">{{profile.referral}}</strong>
-          <button class="copy-btn" onclick="copyToClipboard()" >Copy</button>
-        </div>
-        <div style="margin-top: 15px;">
-          <a href="{% url 'ai-trading' %}"><button class="deposit-button">AI Trading: {% if details.ai_trading_enabled %}ON{% else %}OFF{% endif %}</button></a>
-        </div>
-      </header>
-  
-      <div class="grid">
-        <!-- Deposit Wallet Balance -->
-        <div class="card" data-aos="fade-up">
-          <div class="card-icon">&#128178;</div>
-          <h5>${{details.deposit_wallet_balance}}</h5>
-          <p>Deposit Wallet Balance</p>
-          <p class="date">{{details.date}}</p>
-        </div>
-  
-        <!-- Interest Wallet Balance -->
-        <div class="card" data-aos="fade-up">
-          <div class="card-icon">&#128200;</div>
-          <h5>${{details.interest_wallet_balance}}</h5>
-          <p>Interest Wallet Balance</p>
-          <p class="date">{{details.date}}</p>
-        </div>
-  
-        <!-- Total Invest Balance -->
-        <div class="card" data-aos="fade-up">
-          <div class="card-icon">&#127873;</div>
-          <h5>${{details.total_invest_balance}}</h5>
-          <p>Total Invest Balance</p>
-          <p class="date">{{details.date}}</p>
-        </div>
-  
-        <!-- Total Deposit -->
-        <div class="card" data-aos="fade-up">
-          <div class="card-icon">&#128179;</div>
-          <h5>${{details.total_deposit}}</h5>
-          <p>Details Total Deposit</p>
-          <p class="date">{{details.date}}</p>
-        </div>
-  
-        <!-- Total Withdraw -->
-        <div class="card" data-aos="fade-up">
-          <div class="card-icon">&#127970;</div>
-          <h5>${{details.total_withdraw}}</h5>
-          <p>Total Withdraw</p>
-          <p class="date">{{details.date}}</p>
-        </div>
-  
-        <!-- Referral Balance -->
-        <div class="card" data-aos="fade-up">
-          <div class="card-icon">&#128101;</div>
-          <h5>${{details.referral_balance}}</h5>
-          <p>Referral Balance</p>
-          <p class="date">{{Details.date}}</p>
-        </div>
-      </div>
+  <!-- Greeting -->
+  <div class="dashTop">
+    <div>
+      <p class="dashEyebrow">Dashboard</p>
+      <h1 class="dashTitle">Welcome back{% if profile.first_name %}, {{ profile.first_name|capfirst }}{% endif %}</h1>
     </div>
-  
-  
-  
-    <div class="deposit-history">
-      <h3>Stats</h3>
-      <div class="table-card">
-        <h4>Deposit History</h4>
-        <div class="table-container">
-          <table>
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Amount</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {% if deposits %}
-                {% for deposit in deposits %}
-                 
-                  <tr>
-                    <td>{{ deposit.date }}</td>
-                    <td>${{ deposit.amount }}</td>
-                  {% if deposit.status == "PENDING" %}<td><span class="badge pending">{{ deposit.status }}</span></td> {% elif deposit.status == "APPROVED" %}<td><span class="badge approve" style="padding: 5px 10px;
-    border-radius: 20px;
-    font-size: 12px;
-    color: #fff; background-color: #00571a;">{{ deposit.status }}</span></td> {% else %}<td><span class="badge decline" style="padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 12px;
-      color: #fff; background-color: #ff0707;">{{ deposit.status }}</span></td>{% endif %}
-                  </tr>
-                 
-                  
-                {% endfor %}
-              {% else %}
-                <tr>
-                  <td colspan="3">No records yet</td>
-                </tr>
-              {% endif %}
-            </tbody>
-          </table>
-        </div>
-      </div>
+    {% if profile.referral %}
+    <div class="dashReferral">
+      <span>Referral ID</span>
+      <strong id="referral-id">{{ profile.referral }}</strong>
+      <button type="button" onclick="copyToClipboard()" aria-label="Copy referral ID"><i class="fa-regular fa-copy"></i></button>
     </div>
-    
-  
-  
-    <div class="deposit-history">
-      {% comment %} <h3>Stats</h3> {% endcomment %}
-      <div class="table-card">
-        <h4>Withdraw History</h4>
-        <div class="table-container">
-          <table>
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Amount</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {% if withdraws %}
-                {% for withdraw in withdraws %}
-                  
-                  <tr>
-                    <td>{{ withdraw.date }}</td>
-                    <td>${{ withdraw.amount }}</td>
-                    {% if withdraw.status == "PENDING" %}<td><span class="badge pending">{{ withdraw.status }}</span></td> {% elif withdraw.status == "APPROVED" %}<td><span class="badge approve" style="padding: 5px 10px;
-                      border-radius: 20px;
-                      font-size: 12px;
-                      color: #fff; background-color: #00571a;">{{ withdraw.status }}</span></td> {% else %}<td><span class="badge decline" style="padding: 5px 10px;
-                        border-radius: 20px;
-                        font-size: 12px;
-                        color: #fff; background-color: #ff0707;">{{ withdraw.status }}</span></td>
-                  </tr>
-                  {% endif %}
-                  
-                {% endfor %}
-              {% else %}
-                <tr>
-                  <td colspan="3">No records yet</td>
-                </tr>
-              {% endif %}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  
-    
-  
-  
-  
-  
-    <script src="{% static 'js/script.js' %}"></script>
-  
-  </center>
+    {% endif %}
+  </div>
 
+  <!-- Balance + quick actions -->
+  <div class="dashBalance">
+    <div>
+      <p class="dashLabel">Deposit wallet balance</p>
+      <p class="dashBalanceValue">${{ details.deposit_wallet_balance|default:0|intcomma }}</p>
+      <a class="dashAiStatus {% if details.ai_trading_enabled %}on{% endif %}" href="{% url 'ai-trading' %}">
+        <i class="fa-solid fa-robot"></i>
+        AI trading {% if details.ai_trading_enabled %}on{% else %}off{% endif %}
+      </a>
+    </div>
+    <div class="dashActions">
+      <a class="dashBtn primary" href="{% url 'deposit' %}"><i class="fa-solid fa-arrow-down"></i> Deposit</a>
+      <a class="dashBtn" href="{% url 'withdraw' %}"><i class="fa-solid fa-arrow-up"></i> Withdraw</a>
+      <a class="dashBtn" href="{% url 'transaction' %}"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+    </div>
+  </div>
 
-  
+  <!-- Stats -->
+  <div class="dashStats">
+    <div class="dashStat">
+      <span class="dashIcon green"><i class="fa-solid fa-chart-line"></i></span>
+      <p class="dashLabel">Interest wallet</p>
+      <p class="dashStatValue">${{ details.interest_wallet_balance|default:0|intcomma }}</p>
+    </div>
+    <div class="dashStat">
+      <span class="dashIcon blue"><i class="fa-solid fa-briefcase"></i></span>
+      <p class="dashLabel">Total invested</p>
+      <p class="dashStatValue">${{ details.total_invest_balance|default:0|intcomma }}</p>
+    </div>
+    <div class="dashStat">
+      <span class="dashIcon teal"><i class="fa-solid fa-circle-arrow-down"></i></span>
+      <p class="dashLabel">Total deposited</p>
+      <p class="dashStatValue">${{ details.total_deposit|default:0|intcomma }}</p>
+    </div>
+    <div class="dashStat">
+      <span class="dashIcon amber"><i class="fa-solid fa-circle-arrow-up"></i></span>
+      <p class="dashLabel">Total withdrawn</p>
+      <p class="dashStatValue">${{ details.total_withdraw|default:0|intcomma }}</p>
+    </div>
+    <div class="dashStat">
+      <span class="dashIcon purple"><i class="fa-solid fa-user-group"></i></span>
+      <p class="dashLabel">Referral balance</p>
+      <p class="dashStatValue">${{ details.referral_balance|default:0|intcomma }}</p>
+    </div>
+  </div>
+
+  <!-- Recent activity -->
+  <div class="dashTables">
+    <div class="dashPanel">
+      <div class="dashPanelHead">
+        <h2>Recent deposits</h2>
+        <a href="{% url 'transaction' %}">View all</a>
+      </div>
+      {% if recent_deposits %}
+      <div class="dashTableWrap">
+        <table class="dashTable">
+          <thead><tr><th>Date</th><th>Method</th><th class="num">Amount</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for d in recent_deposits %}
+            <tr>
+              <td>{{ d.date|date:"M j, Y" }}<small>{{ d.date|date:"g:i A" }}</small></td>
+              <td>{{ d.get_method_display }}</td>
+              <td class="num">${{ d.amount|intcomma }}</td>
+              <td><span class="pill {{ d.status|lower }}">{{ d.status|title }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="dashEmpty">
+        <i class="fa-solid fa-inbox"></i>
+        <p>No deposits yet</p>
+        <a href="{% url 'deposit' %}">Make your first deposit</a>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="dashPanel">
+      <div class="dashPanelHead">
+        <h2>Recent withdrawals</h2>
+        <a href="{% url 'transaction' %}">View all</a>
+      </div>
+      {% if recent_withdraws %}
+      <div class="dashTableWrap">
+        <table class="dashTable">
+          <thead><tr><th>Date</th><th>Method</th><th class="num">Amount</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for w in recent_withdraws %}
+            <tr>
+              <td>{{ w.date|date:"M j, Y" }}<small>{{ w.date|date:"g:i A" }}</small></td>
+              <td>{{ w.get_method_display }}</td>
+              <td class="num">${{ w.amount|intcomma }}</td>
+              <td><span class="pill {{ w.status|lower }}">{{ w.status|title }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="dashEmpty">
+        <i class="fa-solid fa-inbox"></i>
+        <p>No withdrawals yet</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+
 {% endblock %}

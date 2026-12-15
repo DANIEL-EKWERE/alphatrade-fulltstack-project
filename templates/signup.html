@@ -108,8 +108,9 @@ cb=googleTranslateElementInit">
             <input type="tel" placeholder="Phone Number" name="phone" id="phone" required>
             <select required name="country" id="country">
                 <option value="" disabled selected>Select Country</option>
-                <option value="us">United States</option>
-                <option value="uk">United Kingdom</option>
+                {% for code, name in countries %}
+                <option value="{{ code }}">{{ name }}</option>
+                {% endfor %}
             </select>
             <input type="text" placeholder="Address" name="address" id="address">
             <input type="text" placeholder="State" name="state" id="state">

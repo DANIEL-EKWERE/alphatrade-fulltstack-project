@@ -12,6 +12,9 @@
 | Sherehub Global
    </title>
 
+
+   
+
    <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
    <link rel="stylesheet" href="{% static 'css/commonStyle.css' %}">
    <link rel="stylesheet" href="{% static 'css/style.css' %}">
@@ -185,6 +188,7 @@ cb=googleTranslateElementInit">
 
 
     <footer>
+        {% if not user.is_authenticated %}
         <div class="joinSection">
             <div class="joinDesc">
                 <h1 class="sectionHeader" data-aos="fade-down">Join with us</h1>
@@ -194,6 +198,7 @@ cb=googleTranslateElementInit">
             </div>
             <a href="{% url "signin" %}"><button class="btn primaryBtn" data-aos="fade-down">JOIN NOW</button></a>
         </div>
+        {% endif %}
 
         <div class="footerlinksContainer">
             <div class="footerAboutus">
@@ -247,6 +252,59 @@ cb=googleTranslateElementInit">
 
 
     <script src="{% static 'js/script.js' %}"></script>
+
+    <!-- Toasts: Django messages plus recent approved deposits/withdrawals -->
+    <div class="toastStack" id="toastStack" aria-live="polite"></div>
+    {% if messages %}
+    <script id="djangoMessages" type="application/json">[{% for m in messages %}"{{ m|escapejs }}"{% if not forloop.last %},{% endif %}{% endfor %}]</script>
+    {% endif %}
+    <script>
+    (function () {
+        const stack = document.getElementById('toastStack');
+
+        function showToast(html, icon) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = '<span class="toastIcon">' + icon + '</span><div class="toastBody">' + html + '</div>' +
+                              '<button class="toastClose" aria-label="Dismiss">&times;</button>';
+            toast.querySelector('.toastClose').onclick = () => toast.remove();
+            stack.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.add('show'));
+            setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 5000);
+        }
+
+        function esc(text) {
+            const d = document.createElement('div'); d.textContent = text; return d.innerHTML;
+        }
+
+        function timeAgo(iso) {
+            const mins = Math.max(1, Math.round((Date.now() - new Date(iso)) / 60000));
+            if (mins < 60) return mins + (mins === 1 ? ' minute ago' : ' minutes ago');
+            const hours = Math.round(mins / 60);
+            if (hours < 24) return hours + (hours === 1 ? ' hour ago' : ' hours ago');
+            const days = Math.round(hours / 24);
+            return days + (days === 1 ? ' day ago' : ' days ago');
+        }
+
+        const msgs = document.getElementById('djangoMessages');
+        if (msgs) JSON.parse(msgs.textContent).forEach(m => showToast(esc(m), '&#10003;'));
+
+        fetch('{% url "recent-activity" %}')
+            .then(r => r.json())
+            .then(data => {
+                // each real event is shown once per page view
+                data.activity.forEach((a, i) => setTimeout(() => showToast(
+                    '<strong>' + esc(a.name) + '</strong> ' + esc(a.action) + ' <strong>$' + esc(a.amount) + '</strong>' +
+                    '<small>' + timeAgo(a.date) + '</small>',
+                    a.action === 'deposited' ? '&#8595;' : '&#8593;'
+                ), 6000 + i * 10000));
+            })
+            .catch(() => {});
+    })();
+    </script>
+
+    
+
     {% block script %}
     <script>
         AOS.init({

@@ -2,6 +2,7 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.db.models.signals import post_save
 from django.dispatch import receiver
+from broker.countries import COUNTRIES
 
 # Create your models here.
 
@@ -13,7 +14,7 @@ class Dashboard(models.Model):
     total_deposit = models.IntegerField(default=0.0)
     total_withdraw = models.IntegerField(default=0.0)
     referral_balance = models.IntegerField(default=0.0)
-    referral_code = models.CharField(default=0,max_length=10)
+    referral_code = models.CharField(default=0,max_length=50)
     ai_trading_enabled = models.BooleanField(default=False)
     date = models.DateField(auto_now_add=True)
 
@@ -35,7 +36,11 @@ class Histotry(models.Model):
 class Deposit(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     amount = models.CharField(max_length=50)
+    method = models.CharField(default="CRYPTO", max_length=10, choices=[('CRYPTO','Crypto'),('BANK','Bank transfer')])
     wallet_Address = models.CharField(max_length=100,blank=True, null=True)
+    bank_name = models.CharField(max_length=100, blank=True)
+    sender_name = models.CharField(max_length=100, blank=True)
+    account_number = models.CharField(max_length=34, blank=True)
     status = models.CharField(default="PENDING", max_length=50,choices=[('PENDING','PENDING'),('DECLINED','DECLINED'),('APPROVED','APPROVED')])
     date = models.DateTimeField(auto_now_add=True)
 
@@ -46,7 +51,11 @@ class Deposit(models.Model):
 class Withdraw(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     amount = models.CharField(max_length=50)
-    wallet_Address = models.CharField(max_length=100)
+    method = models.CharField(default="CRYPTO", max_length=10, choices=[('CRYPTO','Crypto'),('BANK','Bank transfer')])
+    wallet_Address = models.CharField(max_length=100, blank=True)
+    bank_name = models.CharField(max_length=100, blank=True)
+    recipient_name = models.CharField(max_length=100, blank=True)
+    account_number = models.CharField(max_length=34, blank=True)
     status = models.CharField(default="PENDING", max_length=50,choices=[('PENDING','PENDING'),('DECLINED','DECLINED'),('APPROVED','APPROVED')])
     date = models.DateTimeField(auto_now_add=True)
 
@@ -56,15 +65,15 @@ class Withdraw(models.Model):
 
 class Account(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
-    first_name = models.CharField(max_length=10, default='')
-    last_name = models.CharField(max_length=10, default='')
+    first_name = models.CharField(max_length=150, default='')
+    last_name = models.CharField(max_length=150, default='')
     referral = models.CharField(max_length=50,null=False,blank=False)
     phone = models.CharField(max_length=50)
     address = models.CharField(max_length=50, default='N/A',blank=True,null=True)
     state = models.CharField(max_length=50, default='N/A',blank=True,null=True)
     city = models.CharField(max_length=50, default='N/A',blank=True,null=True)
     zipcode = models.CharField(max_length=50, default='N/A',blank=True,null=True)
-    country = models.CharField(max_length=50,choices=[('COUNTRY1','COUNTRY1'),('COUNTRY2','COUNTRY2'),('COUNTRY3','COUNTRY3')])
+    country = models.CharField(max_length=50,choices=COUNTRIES)
 
     def __str__(self):
         return self.user.first_name

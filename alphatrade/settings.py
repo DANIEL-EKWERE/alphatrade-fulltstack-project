@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.humanize',
     'broker',
 ]
 
@@ -136,13 +137,22 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-# STATICFILES_DIRS = [
-#     os.path.join(BASE_DIR, 'static')
-# ]
-STATIC_ROOT = os.path.join(BASE_DIR,'static')
+# Source assets live in static/; collectstatic (run by build.sh) copies them to staticfiles/,
+# which WhiteNoise serves in production. runserver serves static/ directly.
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'static')
+]
+STATIC_ROOT = os.path.join(BASE_DIR,'staticfiles')
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-LOGIN_REDIRECT_URL = '/dashboard/' 
+LOGIN_REDIRECT_URL = '/dashboard/'
+
+# Company account that customers send bank deposits to (set these in .env and on Render)
+DEPOSIT_BANK = {
+    'bank_name': os.environ.get('DEPOSIT_BANK_NAME', ''),
+    'account_name': os.environ.get('DEPOSIT_ACCOUNT_NAME', ''),
+    'account_number': os.environ.get('DEPOSIT_ACCOUNT_NUMBER', ''),
+} 

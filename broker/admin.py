@@ -28,7 +28,11 @@ class AdminDeposit(admin.ModelAdmin):
     list_display = [
         'user',
         'amount',
+        'method',
         'wallet_Address',
+        'bank_name',
+        'sender_name',
+        'account_number',
         'status',
         'date',
 
@@ -39,7 +43,11 @@ class AdminWithdraw(admin.ModelAdmin):
     list_display = [
         'user',
         'amount',
+        'method',
         'wallet_Address',
+        'bank_name',
+        'recipient_name',
+        'account_number',
         'status',
         'date',
 

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Deposit by Bank Transfer
+{% endblock %}
+
+{% block content %}
+
+<center>
+
+    <div class="container3">
+      {% if errors %}
+      <ul>
+          {% for error in errors %}
+              <li style="padding: 5px 10px;
+              border-radius: 20px;
+              font-size: 12px;
+              color: #fff; background-color: #ff0707;">{{ error }}</li>
+          {% endfor %}
+      </ul>
+      {% endif %}
+        <h1>Bank Transfer</h1>
+
+        {% if configured %}
+        <p>1. Send the money to this account:</p>
+        <div class="bankDetails">
+          <p><span>Bank</span> <strong>{{ company.bank_name }}</strong></p>
+          <p><span>Account name</span> <strong>{{ company.account_name }}</strong></p>
+          <p><span>Account number</span> <strong id="companyAccount">{{ company.account_number }}</strong>
+            <button type="button" class="copy-btn" onclick="copyAccount()">Copy</button></p>
+        </div>
+
+        <p>2. Then tell us about your transfer:</p>
+        <form class="deposit-form" action="." method="post">
+          {% csrf_token %}
+          <input type="text" placeholder="Your Bank Name" name="bank_name" id="bank_name" value="{{ form.bank_name }}" required>
+          <input type="text" placeholder="Sender Name (account holder)" name="sender_name" id="sender_name" value="{{ form.sender_name }}" autocomplete="name" required>
+          <input type="text" placeholder="Your Account Number" name="account_number" id="account_number" value="{{ form.account_number }}" inputmode="numeric" autocomplete="off" required>
+          <input type="text" placeholder="Amount Sent (USD)" name="amount" id="amount" value="{{ form.amount }}" inputmode="numeric" required>
+          <button type="submit">I have sent the money</button>
+        </form>
+        {% else %}
+        <p>Bank deposits are not available right now. Please use another deposit method or contact support.</p>
+        {% endif %}
+      </div>
+
+    </center>
+
+    <script>
+      function copyAccount() {
+        const number = document.getElementById('companyAccount').textContent.trim();
+        navigator.clipboard.writeText(number).then(() => alert('Account number copied: ' + number));
+      }
+    </script>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Bank transfer">
+  <circle cx="60" cy="60" r="58" fill="#5670ef"/>
+  <!-- roof -->
+  <path d="M60 22 L96 42 H24 Z" fill="#fff"/>
+  <rect x="24" y="44" width="72" height="6" rx="1.5" fill="#fff"/>
+  <!-- columns -->
+  <rect x="31" y="54" width="8" height="28" rx="1.5" fill="#fff"/>
+  <rect x="46" y="54" width="8" height="28" rx="1.5" fill="#fff"/>
+  <rect x="66" y="54" width="8" height="28" rx="1.5" fill="#fff"/>
+  <rect x="81" y="54" width="8" height="28" rx="1.5" fill="#fff"/>
+  <!-- base -->
+  <rect x="24" y="86" width="72" height="6" rx="1.5" fill="#fff"/>
+  <rect x="20" y="94" width="80" height="6" rx="1.5" fill="#fff"/>
+  <!-- coin in pediment -->
+  <circle cx="60" cy="35" r="4.5" fill="#5670ef"/>
+</svg>
