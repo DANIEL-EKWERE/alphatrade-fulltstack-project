@@ -28,10 +28,10 @@ Dashboard
     <div>
       <p class="dashLabel">Deposit wallet balance</p>
       <p class="dashBalanceValue">${{ details.deposit_wallet_balance|default:0|intcomma }}</p>
-      <a class="dashAiStatus {% if details.ai_trading_enabled %}on{% endif %}" href="{% url 'ai-trading' %}">
+      {% comment %} <a class="dashAiStatus {% if details.ai_trading_enabled %}on{% endif %}" href="{% url 'ai-trading' %}">
         <i class="fa-solid fa-robot"></i>
         AI trading {% if details.ai_trading_enabled %}on{% else %}off{% endif %}
-      </a>
+      </a> {% endcomment %}
     </div>
     <div class="dashActions">
       <a class="dashBtn primary" href="{% url 'deposit' %}"><i class="fa-solid fa-arrow-down"></i> Deposit</a>
