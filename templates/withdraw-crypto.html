@@ -20,6 +20,7 @@ Withdraw Crypto
       </ul>
   {% endif %}
         <h1>Cryptocurrency</h1>
+        <p>Available to withdraw (interest wallet): ${{ available }}</p>
         <form class="deposit-form" action="." method="post">
           {% csrf_token %}
           <input type="text" placeholder="Amount" name="amount" id="amount" required>

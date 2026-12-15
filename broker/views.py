@@ -56,9 +56,10 @@ def dashboard(request):
             if x.status == "APPROVED":
                 details.deposit_wallet_balance += int(x.amount)
 
+        # withdrawals are paid out of the interest wallet
         for x in withdraws:
             if x.status == "APPROVED":
-                details.deposit_wallet_balance -= int(x.amount)
+                details.interest_wallet_balance -= int(x.amount)
         
         # if withdraws.amount == 0.0:
         #     print(0)
@@ -98,16 +99,17 @@ def withdraw(request):
     return render(request, 'withdraw.html')
 
 def available_balance(user):
-    """Wallet balance as shown on the dashboard, minus withdrawals still pending."""
+    """Interest wallet as shown on the dashboard, minus withdrawals still pending.
+
+    Withdrawals come out of the interest wallet; deposits stay in the deposit wallet.
+    """
     try:
-        balance = int(Dashboard.objects.get(user=user).deposit_wallet_balance)
+        balance = int(Dashboard.objects.get(user=user).interest_wallet_balance)
     except ObjectDoesNotExist:
         return 0
-    for d in Deposit.objects.filter(user=user, status="APPROVED"):
-        balance += int(d.amount)
     for w in Withdraw.objects.filter(user=user).exclude(status="DECLINED"):
         balance -= int(w.amount)
-    return balance
+    return max(balance, 0)
 
 
 def parse_amount(raw, errors):
@@ -127,9 +129,9 @@ def withdrawcrypto(request):
             address = request.POST.get('copy')
             amount = parse_amount(request.POST.get('amount'), errors)
             if amount is not None and amount > available_balance(user):
-                errors.append("your account balance is not sufficient to place this withdrawal")
+                errors.append("Your interest wallet balance is not enough for this withdrawal.")
             if errors:
-                return render(request, 'withdraw-crypto.html',{'errors':errors})
+                return render(request, 'withdraw-crypto.html',{'errors':errors, 'available': available_balance(user)})
             withdraw = Withdraw.objects.create(
                 user=user,
                 amount=amount,
@@ -144,7 +146,7 @@ def withdrawcrypto(request):
             )
             return redirect('/dashboard/')
 
-    return render(request, 'withdraw-crypto.html')
+    return render(request, 'withdraw-crypto.html', {'available': available_balance(user)})
 
 @login_required
 def depositbank(request):
@@ -200,7 +202,7 @@ def withdrawbank(request):
             errors.append("Enter a valid account number (6 to 34 letters or digits).")
         amount = parse_amount(form['amount'], errors)
         if amount is not None and amount > available_balance(user):
-            errors.append("your account balance is not sufficient to place this withdrawal")
+            errors.append("Your interest wallet balance is not enough for this withdrawal.")
 
         if not errors:
             Withdraw.objects.create(
@@ -480,7 +482,6 @@ def ai_trading(request):
 #         activity.append({"name": name, "action": kind, "amount": t.amount, "date": t.date.isoformat()})
 #     return JsonResponse({"activity": activity})
 
-
 import random
 from datetime import datetime, timedelta
 from django.http import JsonResponse
@@ -511,12 +512,12 @@ for name in names:
         "date": date.isoformat()
     })
 
+ 
 
 
 
 def recent_activity(request):
-    return JsonResponse({"activity": activity})    
-
+    return JsonResponse({"activity": activity})   
 
 def signout(request):
     logout(request)

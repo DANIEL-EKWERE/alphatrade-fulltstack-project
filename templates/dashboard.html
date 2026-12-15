@@ -35,7 +35,6 @@ Dashboard
     </div>
     <div class="dashActions">
       <a class="dashBtn primary" href="{% url 'deposit' %}"><i class="fa-solid fa-arrow-down"></i> Deposit</a>
-      <a class="dashBtn" href="{% url 'withdraw' %}"><i class="fa-solid fa-arrow-up"></i> Withdraw</a>
       <a class="dashBtn" href="{% url 'transaction' %}"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
     </div>
   </div>
@@ -46,6 +45,7 @@ Dashboard
       <span class="dashIcon green"><i class="fa-solid fa-chart-line"></i></span>
       <p class="dashLabel">Interest wallet</p>
       <p class="dashStatValue">${{ details.interest_wallet_balance|default:0|intcomma }}</p>
+      <a class="dashStatBtn" href="{% url 'withdraw' %}"><i class="fa-solid fa-arrow-up"></i> Withdraw</a>
     </div>
     <div class="dashStat">
       <span class="dashIcon blue"><i class="fa-solid fa-briefcase"></i></span>

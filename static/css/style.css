@@ -2039,12 +2039,12 @@ align-items: flex-start;
     width: 320px;
     max-width: 100%;
     padding: 12px 14px;
-    background: #141414;
-    border: 1px solid #2a2a2a;
-    border-left: 3px solid var(--secondarycolor);
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    border-left: 4px solid #16a34a;
     border-radius: 10px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
-    color: var(--white);
+    color: #14532d;
     font-size: .9rem;
     opacity: 0;
     transform: translateY(12px);
@@ -2063,7 +2063,8 @@ align-items: flex-start;
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background: var(--secondarycolor);
+    background: #16a34a;
+    color: #fff;
     font-weight: bold;
 }
 
@@ -2074,14 +2075,14 @@ align-items: flex-start;
 
 .toastBody small{
     display: block;
-    color: var(--darkText);
+    color: #166534;
     font-size: .75rem;
 }
 
 .toastClose{
     background: none;
     border: none;
-    color: var(--darkText);
+    color: #166534;
     font-size: 1.2rem;
     cursor: pointer;
 }
@@ -2287,6 +2288,25 @@ align-items: flex-start;
     margin-top: .25rem !important;
 }
 
+.dashStatBtn{
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin-top: .9rem;
+    padding: .5rem .9rem;
+    border-radius: 10px;
+    background: rgba(34, 197, 94, .14);
+    border: 1px solid rgba(34, 197, 94, .3);
+    color: #4ade80;
+    font-size: .85rem;
+    font-weight: 600;
+    transition: background .2s ease;
+}
+
+.dashStatBtn:hover{
+    background: rgba(34, 197, 94, .24);
+}
+
 /* Recent activity tables */
 .dashTables{
     display: grid;
@@ -2406,4 +2426,69 @@ align-items: flex-start;
 
 header{
     gap: 2rem;
+}
+
+/* AI trading bar under the header (signed-in users) */
+.aiBar{
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    width: 95%;
+    max-width: 1200px;
+    margin: .25rem auto 0;
+    padding: .75rem 1rem;
+    background: #111216;
+    border: 1px solid #23252d;
+    border-radius: 14px;
+    color: var(--white);
+}
+
+.aiBarIcon{
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(86, 112, 239, .16);
+    color: #7f93ff;
+}
+
+.aiBarText{
+    flex: 1;
+    line-height: 1.3;
+}
+
+.aiBarText small{
+    display: block;
+    color: #8b8fa3;
+    font-size: .8rem;
+}
+
+.aiBarState{
+    padding: .25rem .7rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .08);
+    color: #b9bdd0;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+}
+
+.aiBar.on{
+    border-color: rgba(34, 197, 94, .35);
+}
+
+.aiBar.on .aiBarIcon{
+    background: rgba(34, 197, 94, .15);
+    color: #22c55e;
+}
+
+.aiBar.on .aiBarState{
+    background: rgba(34, 197, 94, .15);
+    color: #4ade80;
+}
+
+@media screen and (min-width:800px) {
+    .aiBar{ width: 85%; }
 }
