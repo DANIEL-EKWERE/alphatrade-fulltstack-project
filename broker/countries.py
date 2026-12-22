@@ -1,4 +1,17 @@
 # ISO 3166-1 alpha-2 codes and English short names, sorted by name.
+CURRENCIES = [
+    ('USD', 'US Dollar'),
+    ('EUR', 'Euro'),
+    ('GBP', 'British Pound'),
+    ('NGN', 'Nigerian Naira'),
+    ('CAD', 'Canadian Dollar'),
+    ('AUD', 'Australian Dollar'),
+    ('JPY', 'Japanese Yen'),
+    ('CHF', 'Swiss Franc'),
+    ('ZAR', 'South African Rand'),
+    ('KES', 'Kenyan Shilling'),
+]
+
 COUNTRIES = [
     ('AF', 'Afghanistan'),
     ('AX', 'Åland Islands'),

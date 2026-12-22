@@ -8,7 +8,7 @@ from django.contrib import messages
 from django.contrib.auth.validators import UnicodeUsernameValidator
 from django.core.exceptions import ValidationError
 from django.db import transaction as db_transaction  # the view below is also called "transaction"
-from broker.countries import COUNTRIES
+from broker.countries import COUNTRIES, CURRENCIES
 from django.conf import settings
 from django.http import JsonResponse
 from django.utils import timezone
@@ -90,13 +90,56 @@ def dashboard(request):
 @login_required
 def profile(request):
     user = request.user
-    profile = Account.objects.get(user=user)
+    profile, _ = Account.objects.get_or_create(
+        user=user,
+        defaults={
+            'first_name': user.first_name,
+            'last_name': user.last_name,
+            'phone': '',
+            'country': '',
+        }
+    )
 
-    return render(request, 'profile.html',{'profile':profile})
+    if request.method == "POST":
+        profile.first_name = request.POST.get('first_name', '').strip()
+        profile.last_name = request.POST.get('last_name', '').strip()
+        profile.iban = request.POST.get('iban', '').strip().replace(' ', '').upper()
+        profile.base_currency = request.POST.get('base_currency', profile.base_currency)
+        if profile.iban and not (15 <= len(profile.iban) <= 34 and profile.iban.isalnum()):
+            messages.error(request, 'Enter a valid IBAN.')
+            return redirect('profile')
+        if profile.base_currency not in dict(CURRENCIES):
+            profile.base_currency = 'USD'
+        profile.address = request.POST.get('address', '').strip()
+        profile.state = request.POST.get('state', '').strip()
+        profile.city = request.POST.get('city', '').strip()
+        profile.zipcode = request.POST.get('zipcode', '').strip()
+        profile.phone = request.POST.get('phone', '').strip()
+        profile.country = request.POST.get('country', profile.country)
+        profile.save()
+
+        user.first_name = profile.first_name
+        user.last_name = profile.last_name
+        user.save(update_fields=['first_name', 'last_name'])
+        messages.success(request, 'Your profile has been updated.')
+        return redirect('profile')
+
+    return render(
+        request,
+        'profile.html',
+        {
+            'profile': profile,
+            'country_choices': COUNTRIES,
+            'currency_choices': CURRENCIES,
+        }
+    )
 
 @login_required
 def withdraw(request):
-    return render(request, 'withdraw.html')
+    profile = Account.objects.filter(user=request.user).first()
+    return render(request, 'withdraw.html', {
+        'currency': profile.base_currency if profile else 'USD',
+    })
 
 def available_balance(user):
     """Interest wallet as shown on the dashboard, minus withdrawals still pending.
@@ -191,6 +234,8 @@ def withdrawbank(request):
     user = request.user
     errors = []
     form = {}
+    profile = Account.objects.filter(user=user).first()
+    base_currency = profile.base_currency if profile else 'USD'
     if request.method == "POST":
         form = {k: request.POST.get(k, '').strip() for k in ('bank_name', 'recipient_name', 'account_number', 'amount')}
         account_number = form['account_number'].replace(' ', '').upper()
@@ -222,7 +267,18 @@ def withdrawbank(request):
             messages.success(request, "Your bank withdrawal request has been submitted.")
             return redirect('/dashboard/')
 
-    return render(request, 'withdraw-bank.html', {'errors': errors, 'form': form, 'available': available_balance(user)})
+    if not form and profile:
+        form = {'account_number': profile.iban}
+    return render(
+        request,
+        'withdraw-bank.html',
+        {
+            'errors': errors,
+            'form': form,
+            'available': available_balance(user),
+            'currency': base_currency,
+        }
+    )
 
 @login_required
 def deposit(request):
@@ -266,6 +322,8 @@ def signup(request):
         country = request.POST.get('country')
         phone = request.POST.get('phone', '').strip()
         referrer = request.POST.get('referrer', '').strip()
+        iban = request.POST.get('iban', '').strip().replace(' ', '').upper()
+        base_currency = request.POST.get('baseCurrency', 'USD')
 
         address = request.POST.get('address', '').strip()
         state = request.POST.get('state', '').strip()
@@ -287,6 +345,10 @@ def signup(request):
             errors.append("Enter your first name.")
         if country not in dict(COUNTRIES):
             errors.append("Select your country.")
+        if base_currency not in dict(CURRENCIES):
+            errors.append("Select your base currency.")
+        if iban and not (15 <= len(iban) <= 34 and iban.isalnum()):
+            errors.append("Enter a valid IBAN.")
         # Postgres rejects values longer than the column, which would crash the sign-up
         too_long = (
             ("Username", username, User, 'username'),
@@ -316,7 +378,11 @@ def signup(request):
 
         if errors:
             # Return errors to the template
-            return render(request, 'signup.html', {'errors': errors, 'countries': COUNTRIES})
+            return render(request, 'signup.html', {
+                'errors': errors,
+                'countries': COUNTRIES,
+                'currencies': CURRENCIES,
+            })
 
         # Create user, account and dashboard together: if one fails, none are saved
         with db_transaction.atomic():
@@ -333,6 +399,8 @@ def signup(request):
                 user=user,
                 country=country,
                 phone=phone,
+                iban=iban,
+                base_currency=base_currency,
                 referral=referrer,
                 address=address,
                 city=city,
@@ -358,7 +426,7 @@ def signup(request):
         return redirect('/dashboard/')
 
     # Render the signup form
-    return render(request, 'signup.html', {'countries': COUNTRIES})
+    return render(request, 'signup.html', {'countries': COUNTRIES, 'currencies': CURRENCIES})
 
 def signin(request):
 
@@ -443,10 +511,18 @@ def investment(request):
 @login_required
 def ai_trading(request):
     user = request.user
-    try:
-        details = Dashboard.objects.get(user=user)
-    except ObjectDoesNotExist:
-        details = None
+    details, _ = Dashboard.objects.get_or_create(
+        user=user,
+        defaults={
+            'deposit_wallet_balance': 0,
+            'interest_wallet_balance': 0,
+            'total_invest_balance': 0,
+            'total_deposit': 0,
+            'total_withdraw': 0,
+            'referral_balance': 0,
+            'referral_code': '',
+        },
+    )
 
     if request.method == "POST" and details is not None:
         details.ai_trading_enabled = request.POST.get('action') == "enable"

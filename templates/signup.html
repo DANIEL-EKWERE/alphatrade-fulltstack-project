@@ -112,6 +112,13 @@ cb=googleTranslateElementInit">
                 <option value="{{ code }}">{{ name }}</option>
                 {% endfor %}
             </select>
+            <input type="text" placeholder="IBAN (optional)" name="iban" id="iban" maxlength="34">
+            <select required name="baseCurrency" id="baseCurrency">
+                <option value="" disabled selected>Select Base Currency</option>
+                {% for code, name in currencies %}
+                <option value="{{ code }}">{{ code }} - {{ name }}</option>
+                {% endfor %}
+            </select>
             <input type="text" placeholder="Address" name="address" id="address">
             <input type="text" placeholder="State" name="state" id="state">
             <input type="text" placeholder="City" name="city" id="city">

@@ -2,7 +2,7 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.db.models.signals import post_save
 from django.dispatch import receiver
-from broker.countries import COUNTRIES
+from broker.countries import COUNTRIES, CURRENCIES
 
 # Create your models here.
 
@@ -69,6 +69,8 @@ class Account(models.Model):
     last_name = models.CharField(max_length=150, default='')
     referral = models.CharField(max_length=50,null=False,blank=False)
     phone = models.CharField(max_length=50)
+    iban = models.CharField(max_length=34, blank=True, default='')
+    base_currency = models.CharField(max_length=3, choices=CURRENCIES, default='USD')
     address = models.CharField(max_length=50, default='N/A',blank=True,null=True)
     state = models.CharField(max_length=50, default='N/A',blank=True,null=True)
     city = models.CharField(max_length=50, default='N/A',blank=True,null=True)
@@ -103,3 +105,20 @@ class Subscribe(models.Model):
 
     def __str__(self):
         return self.email
+
+
+@receiver(post_save, sender=User)
+def create_dashboard_for_user(sender, instance, created, **kwargs):
+    if created:
+        Dashboard.objects.get_or_create(
+            user=instance,
+            defaults={
+                'deposit_wallet_balance': 0,
+                'interest_wallet_balance': 0,
+                'total_invest_balance': 0,
+                'total_deposit': 0,
+                'total_withdraw': 0,
+                'referral_balance': 0,
+                'referral_code': '',
+            },
+        )

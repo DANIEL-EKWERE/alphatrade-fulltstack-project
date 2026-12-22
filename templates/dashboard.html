@@ -27,7 +27,7 @@ Dashboard
   <div class="dashBalance">
     <div>
       <p class="dashLabel">Deposit wallet balance</p>
-      <p class="dashBalanceValue">${{ details.deposit_wallet_balance|default:0|intcomma }}</p>
+      <p class="dashBalanceValue">{{ profile.base_currency|default:"USD" }} {{ details.deposit_wallet_balance|default:0|intcomma }}</p>
       {% comment %} <a class="dashAiStatus {% if details.ai_trading_enabled %}on{% endif %}" href="{% url 'ai-trading' %}">
         <i class="fa-solid fa-robot"></i>
         AI trading {% if details.ai_trading_enabled %}on{% else %}off{% endif %}
@@ -44,28 +44,28 @@ Dashboard
     <div class="dashStat">
       <span class="dashIcon green"><i class="fa-solid fa-chart-line"></i></span>
       <p class="dashLabel">Interest wallet</p>
-      <p class="dashStatValue">${{ details.interest_wallet_balance|default:0|intcomma }}</p>
+      <p class="dashStatValue">{{ profile.base_currency|default:"USD" }} {{ details.interest_wallet_balance|default:0|intcomma }}</p>
       <a class="dashStatBtn" href="{% url 'withdraw' %}"><i class="fa-solid fa-arrow-up"></i> Withdraw</a>
     </div>
     <div class="dashStat">
       <span class="dashIcon blue"><i class="fa-solid fa-briefcase"></i></span>
       <p class="dashLabel">Total invested</p>
-      <p class="dashStatValue">${{ details.total_invest_balance|default:0|intcomma }}</p>
+      <p class="dashStatValue">{{ profile.base_currency|default:"USD" }} {{ details.total_invest_balance|default:0|intcomma }}</p>
     </div>
     <div class="dashStat">
       <span class="dashIcon teal"><i class="fa-solid fa-circle-arrow-down"></i></span>
       <p class="dashLabel">Total deposited</p>
-      <p class="dashStatValue">${{ details.total_deposit|default:0|intcomma }}</p>
+      <p class="dashStatValue">{{ profile.base_currency|default:"USD" }} {{ details.total_deposit|default:0|intcomma }}</p>
     </div>
     <div class="dashStat">
       <span class="dashIcon amber"><i class="fa-solid fa-circle-arrow-up"></i></span>
       <p class="dashLabel">Total withdrawn</p>
-      <p class="dashStatValue">${{ details.total_withdraw|default:0|intcomma }}</p>
+      <p class="dashStatValue">{{ profile.base_currency|default:"USD" }} {{ details.total_withdraw|default:0|intcomma }}</p>
     </div>
     <div class="dashStat">
       <span class="dashIcon purple"><i class="fa-solid fa-user-group"></i></span>
       <p class="dashLabel">Referral balance</p>
-      <p class="dashStatValue">${{ details.referral_balance|default:0|intcomma }}</p>
+      <p class="dashStatValue">{{ profile.base_currency|default:"USD" }} {{ details.referral_balance|default:0|intcomma }}</p>
     </div>
   </div>
 
@@ -85,7 +85,7 @@ Dashboard
             <tr>
               <td>{{ d.date|date:"M j, Y" }}<small>{{ d.date|date:"g:i A" }}</small></td>
               <td>{{ d.get_method_display }}</td>
-              <td class="num">${{ d.amount|intcomma }}</td>
+              <td class="num">{{ profile.base_currency|default:"USD" }} {{ d.amount|intcomma }}</td>
               <td><span class="pill {{ d.status|lower }}">{{ d.status|title }}</span></td>
             </tr>
             {% endfor %}
@@ -115,7 +115,7 @@ Dashboard
             <tr>
               <td>{{ w.date|date:"M j, Y" }}<small>{{ w.date|date:"g:i A" }}</small></td>
               <td>{{ w.get_method_display }}</td>
-              <td class="num">${{ w.amount|intcomma }}</td>
+              <td class="num">{{ profile.base_currency|default:"USD" }} {{ w.amount|intcomma }}</td>
               <td><span class="pill {{ w.status|lower }}">{{ w.status|title }}</span></td>
             </tr>
             {% endfor %}
