@@ -32,18 +32,35 @@ def dashboard(request):
     user = request.user
 
     # Initialize variables with default values
-    details = None
+    details, _ = Dashboard.objects.get_or_create(
+        user=user,
+        defaults={
+            'deposit_wallet_balance': 0,
+            'interest_wallet_balance': 0,
+            'total_invest_balance': 0,
+            'total_deposit': 0,
+            'total_withdraw': 0,
+            'referral_balance': 0,
+            'referral_code': '',
+        },
+    )
+    profile, _ = Account.objects.get_or_create(
+        user=user,
+        defaults={
+            'first_name': user.first_name,
+            'last_name': user.last_name,
+            'referral': '',
+            'phone': '',
+            'country': '',
+        },
+    )
     pending = None
     approved = None
     cancelled = None
     deposits = None
     withdraws = None
-    profile = None
 
     try:
-        # Fetch the Dashboard object for the user
-        details = Dashboard.objects.get(user=user)
-
         # Fetch History objects based on transaction type
         # pending = Histotry.objects.filter(user=user, tType="PENDING")
         # approved = Histotry.objects.filter(user=user, tType="APPROVED")
@@ -51,7 +68,6 @@ def dashboard(request):
 
         deposits = Deposit.objects.filter(user=user).order_by("-date")
         withdraws = Withdraw.objects.filter(user=user).order_by("-date")
-        profile = Account.objects.get(user=user)
         for x in deposits:
             if x.status == "APPROVED":
                 details.deposit_wallet_balance += int(x.amount)
@@ -521,6 +537,16 @@ def ai_trading(request):
             'total_withdraw': 0,
             'referral_balance': 0,
             'referral_code': '',
+        },
+    )
+    Account.objects.get_or_create(
+        user=user,
+        defaults={
+            'first_name': user.first_name,
+            'last_name': user.last_name,
+            'referral': '',
+            'phone': '',
+            'country': '',
         },
     )
 
