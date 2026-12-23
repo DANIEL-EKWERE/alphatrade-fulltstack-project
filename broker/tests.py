@@ -70,3 +70,38 @@ class ProfileViewTests(TestCase):
         )
         self.assertRedirects(response, reverse('ai-trading'))
         self.assertTrue(Dashboard.objects.get(user=self.user).ai_trading_enabled)
+
+
+class SignupViewTests(TestCase):
+    def test_signup_displays_iban_field(self):
+        response = self.client.get(reverse('signup'))
+
+        self.assertContains(response, 'name="iban"')
+        self.assertContains(response, 'placeholder="IBAN (optional)"')
+
+    def test_signup_saves_normalized_iban(self):
+        response = self.client.post(
+            reverse('signup'),
+            {
+                'username': 'iban-user',
+                'firstName': 'Iban',
+                'lastName': 'Tester',
+                'password': 'strong-password-123',
+                'ConfirmPassword': 'strong-password-123',
+                'email': 'iban@example.com',
+                'country': 'GB',
+                'phone': '+447700900123',
+                'referrer': '',
+                'iban': ' gb82 west 1234 5698 7654 32 ',
+                'baseCurrency': 'GBP',
+                'address': '1 Example Street',
+                'state': 'London',
+                'city': 'London',
+                'zipCode': 'SW1A',
+            },
+        )
+
+        self.assertRedirects(response, '/dashboard/')
+        account = Account.objects.get(user__username='iban-user')
+        self.assertEqual(account.iban, 'GB82WEST12345698765432')
+        self.assertEqual(account.base_currency, 'GBP')

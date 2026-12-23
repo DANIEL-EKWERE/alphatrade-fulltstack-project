@@ -423,16 +423,17 @@ def signup(request):
                 state=state,
                 zipcode=zipcode
             )
-            Dashboard.objects.create(
+            Dashboard.objects.update_or_create(
                 user=user,
-                deposit_wallet_balance=10.0,
-                interest_wallet_balance=0.0,
-                total_invest_balance=0.0,
-                total_deposit=0.0,
-                total_withdraw=0.0,
-                referral_balance=0.0,
-                referral_code=referrer
-
+                defaults={
+                    'deposit_wallet_balance': 10.0,
+                    'interest_wallet_balance': 0.0,
+                    'total_invest_balance': 0.0,
+                    'total_deposit': 0.0,
+                    'total_withdraw': 0.0,
+                    'referral_balance': 0.0,
+                    'referral_code': referrer,
+                },
             )
         # Deposit.objects.create(user=user,amount=0.0,wallet_Address="N/A",status="PENDING")
         # Withdraw.objects.create(user=user,amount=0.0,wallet_Address="N/A",status="PENDING")
