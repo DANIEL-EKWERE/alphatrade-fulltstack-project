@@ -78,6 +78,8 @@ class SignupViewTests(TestCase):
 
         self.assertContains(response, 'name="iban"')
         self.assertContains(response, 'placeholder="IBAN (optional)"')
+        self.assertContains(response, 'HUF')
+        self.assertContains(response, 'Hungarian Forint')
 
     def test_signup_saves_normalized_iban(self):
         response = self.client.post(
@@ -93,7 +95,7 @@ class SignupViewTests(TestCase):
                 'phone': '+447700900123',
                 'referrer': '',
                 'iban': ' gb82 west 1234 5698 7654 32 ',
-                'baseCurrency': 'GBP',
+                'baseCurrency': 'HUF',
                 'address': '1 Example Street',
                 'state': 'London',
                 'city': 'London',
@@ -104,4 +106,4 @@ class SignupViewTests(TestCase):
         self.assertRedirects(response, '/dashboard/')
         account = Account.objects.get(user__username='iban-user')
         self.assertEqual(account.iban, 'GB82WEST12345698765432')
-        self.assertEqual(account.base_currency, 'GBP')
+        self.assertEqual(account.base_currency, 'HUF')
